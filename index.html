@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VanBerto's Beach House – Guia de Peniche</title>
+
+  <!-- SEO & PWA -->
+  <meta name="description" content="Guia digital para hóspedes do VanBerto's Beach House em Baleal, Peniche. Praias, restaurantes, bares e muito mais." />
+  <meta name="theme-color" content="#050b24" />
+  <meta property="og:title" content="VanBerto's Beach House – Guia de Peniche" />
+  <meta property="og:description" content="Guia digital para hóspedes do VanBerto's Beach House em Baleal, Peniche." />
+  <meta property="og:type" content="website" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Baloo+2:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* ═══════════════════════════════════════════
+       MELHORIAS — não sobrescrevem o style.css
+       ═══════════════════════════════════════════ */
+
+    .welcome-banner {
+      background: linear-gradient(135deg, #0a1a4a 0%, #1a3a6a 50%, #0a2a5a 100%);
+      border: 1px solid rgba(100,180,255,0.2);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      position: relative;
+      overflow: hidden;
+    }
+    .welcome-banner::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(100,180,255,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .welcome-avatar { font-size: 2.6rem; flex-shrink: 0; line-height: 1; }
+    .welcome-text h2 {
+      font-family: 'Baloo 2', cursive;
+      color: #7dd3fc;
+      font-size: 1.05rem;
+      margin: 0 0 5px;
+    }
+    .welcome-text p {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .welcome-tip {
+      margin-top: 9px;
+      background: rgba(125,211,252,0.10);
+      border-left: 3px solid #7dd3fc;
+      padding: 7px 11px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.80rem;
+      color: rgba(255,255,255,0.70);
+      font-style: italic;
+    }
+
+    .quick-contacts {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .quick-contacts a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .quick-contacts a:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+    .btn-whatsapp { background: linear-gradient(135deg, #25d366, #128c4e); color: #fff; }
+    .btn-phone    { background: rgba(255,255,255,0.09); color: rgba(255,255,255,0.88); border: 1px solid rgba(255,255,255,0.18); }
+    .btn-email    { background: rgba(100,180,255,0.12); color: #7dd3fc; border: 1px solid rgba(100,180,255,0.28); }
+
+    .emergency-section {
+      background: linear-gradient(135deg, #2d0a0a, #420f0f);
+      border: 1px solid rgba(255,100,100,0.28);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .emergency-section summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #fca5a5;
+      font-size: 0.9rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      user-select: none;
+    }
+    .emergency-section summary::-webkit-details-marker { display: none; }
+    .emergency-section summary::after { content: '▸'; margin-left: auto; transition: transform 0.2s; }
+    .emergency-section[open] summary::after { transform: rotate(90deg); }
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 14px;
+    }
+    @media (max-width: 480px) { .emergency-grid { grid-template-columns: 1fr; } }
+    .emergency-item {
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 11px 13px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background 0.2s;
+    }
+    .emergency-item:hover { background: rgba(255,255,255,0.10); }
+    .e-label { font-size: 0.72rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.05em; }
+    .e-name  { font-size: 0.88rem; font-weight: 600; color: #fca5a5; }
+    .e-num   { font-size: 0.93rem; font-weight: 700; color: #fff; }
+
+    #toast {
+      position: fixed;
+      bottom: 90px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e3a5f;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      border: 1px solid rgba(100,180,255,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .share-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .share-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .share-btn:hover { background: rgba(255,255,255,0.12); }
+
+    .wapp-share {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25d366, #128c4e);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      margin-top: 10px;
+      transition: opacity 0.2s;
+      width: 100%;
+    }
+    .wapp-share:hover { opacity: 0.88; }
+
+    #modal-open-waze {
+      flex: 1;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.35);
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+    }
+    .map-btns-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .footer-social a {
+      color: rgba(255,255,255,0.42);
+      text-decoration: none;
+      font-size: 0.80rem;
+      transition: color 0.2s;
+    }
+    .footer-social a:hover { color: #7dd3fc; }
+
+    #pwa-banner {
+      display: none;
+      position: fixed;
+      bottom: 68px; left: 14px; right: 14px;
+      background: linear-gradient(135deg, #0f2a5a, #1a3a6a);
+      border: 1px solid rgba(100,180,255,0.22);
+      border-radius: 16px;
+      padding: 13px 16px;
+      z-index: 500;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      flex-direction: row;
+      align-items: center;
+      gap: 11px;
+    }
+    #pwa-banner.visible { display: flex; }
+    #pwa-banner p { margin: 0; font-size: 0.83rem; color: rgba(255,255,255,0.85); flex: 1; font-family: 'Poppins', sans-serif; }
+    #pwa-install { background: #3b82f6; color: #fff; border: none; border-radius: 8px; padding: 7px 13px; font-family: 'Poppins', sans-serif; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    #pwa-dismiss { background: none; border: none; color: rgba(255,255,255,0.38); cursor: pointer; font-size: 1.1rem; padding: 4px; line-height: 1; }
+
+    .card-enter { animation: cardIn 0.3s ease both; }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div id="pwa-banner" role="alert">
+    <span>📲</span>
+    <p id="pwa-banner-text">Instala este guia no teu telemóvel para aceder offline!</p>
+    <button id="pwa-install">Instalar</button>
+    <button id="pwa-dismiss" aria-label="Fechar">✕</button>
+  </div>
+
+  <header>
+    <div class="lang-switcher">
+      <button id="btn-pt" class="lang-btn active" data-lang="pt">PT</button>
+      <button id="btn-en" class="lang-btn" data-lang="en">EN</button>
+      <button id="btn-es" class="lang-btn" data-lang="es">ES</button>
+      <button id="btn-fr" class="lang-btn" data-lang="fr">FR</button>
+    </div>
+
+    <div class="header-inner">
+      <img src="logo-vanbertos.png" alt="Logótipo VanBerto's Beach House" class="logo-img" />
+      <div class="brand-block">
+        <div class="brand-title" id="brand-title">Peniche – "Capital da Onda e do Surf"</div>
+        <div class="brand-subtitle" id="brand-tagline">Guia digital para hóspedes do VanBerto's Beach House</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="intro">
+      <h1 id="main-heading">Dicas para aproveitar Peniche</h1>
+      <p class="subtitle" id="subtitle">
+        Escolhe uma categoria, pesquisa por palavra-chave ou abre um local para ver mais detalhes e o percurso no Google Maps.
+      </p>
+    </section>
+
+    <!-- Boas-vindas -->
+    <div class="welcome-banner">
+      <div class="welcome-avatar">🤙</div>
+      <div class="welcome-text">
+        <h2 id="welcome-title">Olá, bem-vindo/a ao VanBerto's!</h2>
+        <p id="welcome-msg">Somos a Vanda e o Berto e temos muito gosto em receber-te aqui no Baleal. Este guia é para tornares a tua estadia inesquecível. Se precisares de qualquer coisa, fala connosco diretamente — estamos sempre disponíveis!</p>
+        <div class="welcome-tip" id="welcome-tip">💡 Dica: Guarda este guia no teu telemóvel para aceder mesmo sem internet.</div>
+      </div>
+    </div>
+
+    <!-- Contactos rápidos -->
+    <div class="quick-contacts">
+      <a href="https://wa.me/351966944973" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.558 4.116 1.535 5.845L.057 23.454a.75.75 0 0 0 .918.918l5.65-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.726 9.726 0 0 1-4.964-1.36l-.355-.212-3.683.965.981-3.586-.232-.368A9.726 9.726 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        <span id="wapp-label">WhatsApp</span>
+      </a>
+      <a href="tel:+351966944973" class="btn-phone" id="btn-tel">
+        📱 <span id="tel-label">Ligar</span>
+      </a>
+      <a href="mailto:vvarzea@gmail.com" class="btn-email">
+        ✉️ <span id="mail-label">Email</span>
+      </a>
+    </div>
+
+    <!-- Emergências -->
+    <details class="emergency-section">
+      <summary id="emergency-title">🚨 Contactos de emergência e números úteis</summary>
+      <div class="emergency-grid">
+        <a href="tel:112" class="emergency-item">
+          <span class="e-label" id="e-lbl-1">Emergência geral</span>
+          <span class="e-name">🚒🚑🚓 Emergências</span>
+          <span class="e-num">112</span>
+        </a>
+        <a href="tel:+351262780310" class="emergency-item">
+          <span class="e-label" id="e-lbl-2">Hospital</span>
+          <span class="e-name">🏥 Hospital de Peniche</span>
+          <span class="e-num">262 780 310</span>
+        </a>
+        <a href="tel:+351262785117" class="emergency-item">
+          <span class="e-label" id="e-lbl-3">Segurança</span>
+          <span class="e-name">👮 GNR Peniche</span>
+          <span class="e-num">262 785 117</span>
+        </a>
+        <a href="tel:+351262782135" class="emergency-item">
+          <span class="e-label" id="e-lbl-4">Farmácia Central</span>
+          <span class="e-name">💊 Farmácia Central</span>
+          <span class="e-num">262 782 135</span>
+        </a>
+        <a href="tel:+351262782100" class="emergency-item">
+          <span class="e-label">Farmácia</span>
+          <span class="e-name">💊 Farmácia Proença</span>
+          <span class="e-num">262 782 100</span>
+        </a>
+        <a href="tel:+351262782415" class="emergency-item">
+          <span class="e-label">Farmácia</span>
+          <span class="e-name">💊 Farmácia Bento</span>
+          <span class="e-num">262 782 415</span>
+        </a>
+        <a href="tel:+351262759171" class="emergency-item">
+          <span class="e-label">Farmácia (Atouguia)</span>
+          <span class="e-name">💊 Farmácia Confiança</span>
+          <span class="e-num">262 759 171</span>
+        </a>
+        <a href="tel:+351262789500" class="emergency-item">
+          <span class="e-label" id="e-lbl-5">Táxi</span>
+          <span class="e-name">🚕 Táxi Peniche</span>
+          <span class="e-num">262 789 500</span>
+        </a>
+        <a href="tel:+351262789620" class="emergency-item">
+          <span class="e-label" id="e-lbl-6">Câmara Municipal</span>
+          <span class="e-name">🏛️ CM Peniche</span>
+          <span class="e-num">262 789 620</span>
+        </a>
+      </div>
+    </details>
+
+    <!-- Pesquisa -->
+    <section class="search-row">
+      <input type="search" id="search-input" placeholder="🔍 Procurar por praia, restaurante, pizza, sushi..." aria-label="Pesquisar locais" />
+    </section>
+
+    <!-- Filtros -->
+    <section class="filters">
+      <button class="filter-btn active" data-category="tudo"          id="btn-cat-main">Menus principais</button>
+      <button class="filter-btn"        data-category="favoritos"     id="btn-cat-favs">⭐ Favoritos</button>
+      <button class="filter-btn"        data-category="Praias"        id="btn-cat-praias">Praias</button>
+      <button class="filter-btn"        data-category="Locais"        id="btn-cat-locais">Locais de interesse</button>
+      <button class="filter-btn"        data-category="Supermercados" id="btn-cat-super">Supermercados</button>
+      <button class="filter-btn"        data-category="Restaurantes"  id="btn-cat-rest">Restaurantes</button>
+      <button class="filter-btn"        data-category="Churrasqueiras" id="btn-cat-churras">Churrasqueiras</button>
+      <button class="filter-btn"        data-category="Bares"         id="btn-cat-bares">Bares</button>
+      <button class="filter-btn"        data-category="Eventos"       id="btn-cat-eventos">📅 Eventos</button>
+      <button class="filter-btn"        data-category="FastFood"      id="btn-cat-fast">Fast-Food</button>
+    </section>
+
+    <!-- Ações -->
+    <section class="map-all-wrapper">
+      <button class="map-all-btn" id="btn-map-all">🗺️ Ver todas as localizações no mapa</button>
+      <button class="share-favs-btn" id="btn-share-favs">🔗 Partilhar favoritos (QR)</button>
+    </section>
+
+    <!-- Cards -->
+    <section id="cards-container" class="cards" aria-live="polite"></section>
+
+  </main>
+
+  <button id="scroll-top" class="scroll-top" aria-label="Voltar ao topo">⬆️</button>
+
+  <!-- ═══ MODAL DETALHES ═══ -->
+  <div id="detail-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close-btn" aria-label="Fechar">✕</button>
+
+      <div class="modal-header">
+        <h2 id="modal-title">Nome do local</h2>
+        <button id="fav-toggle" class="fav-toggle" aria-label="Adicionar aos favoritos">☆</button>
+      </div>
+      <p class="modal-category" id="modal-category"></p>
+
+      <!-- Dica da Vanda e do Berto -->
+      <div id="modal-owner-tip" style="display:none; background:linear-gradient(135deg,rgba(125,211,252,0.10),rgba(56,189,248,0.05)); border:1px solid rgba(125,211,252,0.22); border-radius:10px; padding:10px 13px; font-size:0.84rem; color:rgba(255,255,255,0.82); margin-bottom:8px; align-items:flex-start; gap:8px;">
+        <span style="font-size:1.1rem;flex-shrink:0">🤙</span>
+        <div>
+          <span style="display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:#7dd3fc;font-weight:700;margin-bottom:2px" id="tip-label-text">Dica da Vanda e do Berto</span>
+          <span id="modal-owner-tip-text"></span>
+        </div>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="info"  id="tab-info">ℹ️ Info</button>
+        <button class="tab-btn"        data-tab="hours" id="tab-hours">🕐 Horários</button>
+        <button class="tab-btn"        data-tab="event" id="tab-event">📅 Evento</button>
+        <button class="tab-btn"        data-tab="map"   id="tab-map">🗺️ Mapa</button>
+      </div>
+
+      <div class="modal-content">
+        <div class="tab-panel active" id="panel-info">
+          <p id="modal-desc"></p>
+          <div class="share-row">
+            <button class="share-btn" id="share-wapp-modal">🟢 WhatsApp</button>
+            <button class="share-btn" id="share-native-modal">📤 Partilhar</button>
+          </div>
+        </div>
+
+        <!-- Horários -->
+        <div class="tab-panel" id="panel-hours">
+          <div id="modal-hours-content">
+            <p id="no-hours-text" style="color:rgba(255,255,255,0.45);font-size:0.85rem">Sem informação de horário disponível.</p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-event">
+          <div class="event-box">
+            <p class="event-date" id="event-date"></p>
+            <p class="event-meta" id="event-meta"></p>
+            <div class="event-actions">
+              <button id="event-add-calendar" class="primary-btn">📅 Adicionar ao calendário</button>
+              <button id="event-copy" class="ghost-btn">📋 Copiar detalhes</button>
+            </div>
+            <p class="event-note" id="event-note"></p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-map">
+          <div class="map-preview">
+            <iframe id="modal-map-iframe" title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
+          </div>
+          <p id="modal-map-text"></p>
+          <div class="map-btns-row">
+            <button id="modal-open-maps" class="primary-btn" style="flex:1">📍 Abrir no Google Maps</button>
+            <button id="modal-open-waze">🚗 Waze</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL QR ═══ -->
+  <div id="qr-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+      <button class="modal-close" id="qr-close-btn" aria-label="Fechar">✕</button>
+      <div class="modal-header">
+        <h2 id="qr-title">Partilhar favoritos</h2>
+      </div>
+      <div class="modal-content">
+        <p id="qr-text" class="qr-text"></p>
+        <div class="qr-wrap">
+          <canvas id="qr-canvas" width="220" height="220" aria-label="QR code"></canvas>
+        </div>
+        <div class="qr-actions">
+          <button id="qr-copy"  class="primary-btn">📋 Copiar link</button>
+          <button id="qr-clear" class="ghost-btn">🗑️ Limpar favoritos</button>
+        </div>
+        <button class="wapp-share" id="qr-wapp-share">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.558 4.116 1.535 5.845L.057 23.454a.75.75 0 0 0 .918.918l5.65-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.726 9.726 0 0 1-4.964-1.36l-.355-.212-3.683.965.981-3.586-.232-.368A9.726 9.726 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+          <span id="qr-wapp-label">Enviar via WhatsApp</span>
+        </button>
+        <p class="qr-hint" id="qr-hint"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contacto (mantido para compatibilidade com app.js que usa #contact-btn) -->
+  <div class="contact-bottom">
+    <a href="tel:+351966944973" class="contact-btn" id="contact-btn">📱 966 944 973</a>
+  </div>
+
+  <footer>
+    <span id="footer-line1">📍 VanBerto's Beach House · Baleal · Peniche</span>
+    <span id="footer-line2">🌊 Guia rápido para aproveitares o melhor da tua estadia</span>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/vanbertosbeachhouse" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+      <a href="https://www.facebook.com/vanbertosbeachhouse" target="_blank" rel="noopener noreferrer">👍 Facebook</a>
+      <a href="https://wa.me/351966944973" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+    </div>
+  </footer>
+
+  <!-- app.js original — não modificado -->
+  <script src="app.js"></script>
+
+  <script>
+    /* ═══════════════════════════════════════════════
+       EXTRAS — carregam depois do app.js, sem conflitos
+       ═══════════════════════════════════════════════ */
+
+    // Toast
+    function showToast(msg, ms) {
+      ms = ms || 2600;
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tid);
+      t._tid = setTimeout(function() { t.classList.remove('show'); }, ms);
+    }
+    window.showToast = showToast;
+
+    // PWA install banner
+    var _pwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      _pwaPrompt = e;
+      var b = document.getElementById('pwa-banner');
+      if (b) b.classList.add('visible');
+    });
+    document.getElementById('pwa-install') && document.getElementById('pwa-install').addEventListener('click', async function() {
+      if (!_pwaPrompt) return;
+      _pwaPrompt.prompt();
+      var r = await _pwaPrompt.userChoice;
+      if (r.outcome === 'accepted') showToast('✅ App instalada com sucesso!');
+      _pwaPrompt = null;
+      var b = document.getElementById('pwa-banner');
+      if (b) b.classList.remove('visible');
+    });
+    document.getElementById('pwa-dismiss') && document.getElementById('pwa-dismiss').addEventListener('click', function() {
+      var b = document.getElementById('pwa-banner');
+      if (b) b.classList.remove('visible');
+    });
+
+    // Animação de entrada nos cards
+    (function() {
+      var c = document.getElementById('cards-container');
+      if (!c || !window.MutationObserver) return;
+      new MutationObserver(function(muts) {
+        muts.forEach(function(m) {
+          m.addedNodes.forEach(function(n) {
+            if (n.nodeType === 1 && n.classList && n.classList.contains('card'))
+              n.classList.add('card-enter');
+          });
+        });
+      }).observe(c, { childList: true });
+    })();
+
+    // Tab de horários
+    document.getElementById('tab-hours') && document.getElementById('tab-hours').addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+      this.classList.add('active');
+      var ph = document.getElementById('panel-hours');
+      if (ph) ph.classList.add('active');
+    });
+
+    // renderHours — chamado pelo app.js
+    window.renderHours = function(hours) {
+      var container = document.getElementById('modal-hours-content');
+      var noH = document.getElementById('no-hours-text');
+      if (!container) return;
+      if (!hours || !Array.isArray(hours) || hours.length === 0) {
+        if (noH) noH.style.display = 'block';
+        return;
+      }
+      if (noH) noH.style.display = 'none';
+      var today = new Date().getDay();
+      var days = {
+        pt:['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],
+        en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+        es:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],
+        fr:['Dim','Lun','Mar','Mer','Jeu','Ven','Sam']
+      };
+      var lang = typeof currentLang !== 'undefined' ? currentLang : 'pt';
+      var dayNames = days[lang] || days.pt;
+      var grid = document.createElement('div');
+      grid.style.cssText = 'display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:0.84rem;margin:8px 0;';
+      hours.forEach(function(h, i) {
+        var isToday = (i === today);
+        var dayEl = document.createElement('span');
+        var timeEl = document.createElement('span');
+        dayEl.textContent = dayNames[i] || ('Dia '+(i+1));
+        timeEl.textContent = h || '—';
+        dayEl.style.color  = isToday ? '#7dd3fc' : 'rgba(255,255,255,0.48)';
+        dayEl.style.fontWeight  = isToday ? '700' : '400';
+        timeEl.style.color = isToday ? '#7dd3fc' : 'rgba(255,255,255,0.88)';
+        timeEl.style.fontWeight = isToday ? '700' : '500';
+        grid.appendChild(dayEl);
+        grid.appendChild(timeEl);
+      });
+      container.innerHTML = '';
+      container.appendChild(grid);
+    };
+
+    // i18n label da dica
+    var tipLabels = {
+      pt: 'Dica da Vanda e do Berto',
+      en: 'Vanda & Berto\'s tip',
+      es: 'Consejo de Vanda y Berto',
+      fr: 'Conseil de Vanda et Berto'
+    };
+    function updateTipLabel(lang) {
+      var el = document.getElementById('tip-label-text');
+      if (el) el.textContent = tipLabels[lang] || tipLabels.pt;
+    }
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() { updateTipLabel(btn.dataset.lang); });
+    });
+
+    // Partilhar local via WhatsApp
+    var swm = document.getElementById('share-wapp-modal');
+    if (swm) swm.addEventListener('click', function() {
+      var title = (document.getElementById('modal-title') || {}).textContent || '';
+      window.open('https://wa.me/?text=' + encodeURIComponent(title + ' – ' + window.location.href), '_blank', 'noopener');
+    });
+
+    // Partilhar local nativo
+    var snm = document.getElementById('share-native-modal');
+    if (snm) snm.addEventListener('click', async function() {
+      var title = (document.getElementById('modal-title') || {}).textContent || "VanBerto's Beach House";
+      if (navigator.share) {
+        try { await navigator.share({ title: title, url: window.location.href }); } catch(e) {}
+      } else {
+        try { await navigator.clipboard.writeText(window.location.href); } catch(e) {}
+        showToast('🔗 Link copiado!');
+      }
+    });
+
+    // Waze
+    var waze = document.getElementById('modal-open-waze');
+    if (waze) waze.addEventListener('click', function() {
+      var src = (document.getElementById('modal-map-iframe') || {}).src || '';
+      var m = src.match(/q=([-\d.]+),([-\d.]+)/);
+      if (m) {
+        window.open('https://waze.com/ul?ll=' + m[1] + ',' + m[2] + '&navigate=yes', '_blank', 'noopener');
+      } else {
+        var title = (document.getElementById('modal-title') || {}).textContent || '';
+        window.open('https://waze.com/ul?q=' + encodeURIComponent(title + ' Peniche'), '_blank', 'noopener');
+      }
+    });
+
+    // QR → WhatsApp
+    var qws = document.getElementById('qr-wapp-share');
+    if (qws) qws.addEventListener('click', function() {
+      window.open('https://wa.me/?text=' + encodeURIComponent('Os meus favoritos em Peniche 🌊 ' + window.location.href), '_blank', 'noopener');
+    });
+
+    // i18n dos extras
+    var extraStrings = {
+      pt: {
+        welcome_title: 'Olá, bem-vindo/a ao VanBerto\'s!',
+        welcome_msg: 'Somos a Vanda e o Berto e temos muito gosto em receber-te aqui no Baleal. Este guia é para tornares a tua estadia inesquecível. Se precisares de qualquer coisa, fala connosco diretamente — estamos sempre disponíveis!',
+        welcome_tip: '💡 Dica: Guarda este guia no teu telemóvel para aceder mesmo sem internet.',
+        emergency_title: '🚨 Contactos de emergência e números úteis',
+        tel_label: 'Ligar', mail_label: 'Email', wapp_label: 'WhatsApp',
+        e_lbl: ['Emergência geral','Hospital','Segurança','Farmácia','Táxi','Câmara Municipal'],
+        pwa_text: 'Instala este guia no teu telemóvel para aceder offline!',
+        qr_wapp: 'Enviar via WhatsApp', share_wapp: '🟢 WhatsApp', share_native: '📤 Partilhar'
+      },
+      en: {
+        welcome_title: 'Hello, welcome to VanBerto\'s!',
+        welcome_msg: 'We are Vanda and Berto and we are delighted to have you here in Baleal. This guide is made with love to make your stay unforgettable. If you need anything, talk to us directly — we\'re always available!',
+        welcome_tip: '💡 Tip: Save this guide on your phone to access it even without internet.',
+        emergency_title: '🚨 Emergency contacts and useful numbers',
+        tel_label: 'Call', mail_label: 'Email', wapp_label: 'WhatsApp',
+        e_lbl: ['General emergency','Hospital','Security','Pharmacy','Taxi','Town Hall'],
+        pwa_text: 'Install this guide on your phone for offline access!',
+        qr_wapp: 'Send via WhatsApp', share_wapp: '🟢 WhatsApp', share_native: '📤 Share'
+      },
+      es: {
+        welcome_title: '¡Hola, bienvenido/a a VanBerto\'s!',
+        welcome_msg: 'Somos Vanda y Berto y es un placer recibirte aquí en Baleal. Esta guía está hecha con amor para que tu estancia sea inolvidable. Si necesitas algo, habla con nosotros directamente — ¡siempre estamos disponibles!',
+        welcome_tip: '💡 Consejo: Guarda esta guía en tu móvil para acceder incluso sin internet.',
+        emergency_title: '🚨 Contactos de emergencia y números útiles',
+        tel_label: 'Llamar', mail_label: 'Email', wapp_label: 'WhatsApp',
+        e_lbl: ['Emergencia general','Hospital','Seguridad','Farmacia','Taxi','Ayuntamiento'],
+        pwa_text: '¡Instala esta guía en tu móvil para acceder sin conexión!',
+        qr_wapp: 'Enviar por WhatsApp', share_wapp: '🟢 WhatsApp', share_native: '📤 Compartir'
+      },
+      fr: {
+        welcome_title: 'Bonjour, bienvenue chez VanBerto\'s !',
+        welcome_msg: 'Nous sommes Vanda et Berto et nous sommes ravis de vous accueillir ici à Baleal. Ce guide est fait avec amour pour rendre votre séjour inoubliable. Si vous avez besoin de quoi que ce soit, parlez-nous directement — nous sommes toujours disponibles !',
+        welcome_tip: '💡 Conseil : Enregistrez ce guide sur votre téléphone pour y accéder sans internet.',
+        emergency_title: '🚨 Contacts d\'urgence et numéros utiles',
+        tel_label: 'Appeler', mail_label: 'Email', wapp_label: 'WhatsApp',
+        e_lbl: ['Urgences générales','Hôpital','Sécurité','Pharmacie','Taxi','Mairie'],
+        pwa_text: 'Installez ce guide sur votre téléphone pour un accès hors ligne !',
+        qr_wapp: 'Envoyer via WhatsApp', share_wapp: '🟢 WhatsApp', share_native: '📤 Partager'
+      }
+    };
+
+    function applyExtraI18n(lang) {
+      var s = extraStrings[lang] || extraStrings.pt;
+      function set(id, v) { var el = document.getElementById(id); if (el && v !== undefined) el.textContent = v; }
+      set('welcome-title', s.welcome_title);
+      set('welcome-msg',   s.welcome_msg);
+      set('welcome-tip',   s.welcome_tip);
+      set('emergency-title', s.emergency_title);
+      set('tel-label',    s.tel_label);
+      set('mail-label',   s.mail_label);
+      set('wapp-label',   s.wapp_label);
+      set('pwa-banner-text', s.pwa_text);
+      set('qr-wapp-label',   s.qr_wapp);
+      set('share-wapp-modal',   s.share_wapp);
+      set('share-native-modal', s.share_native);
+      if (s.e_lbl) s.e_lbl.forEach(function(v, i) { set('e-lbl-' + (i+1), v); });
+    }
+
+    // Sincroniza com os cliques de idioma do app.js
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() { applyExtraI18n(btn.dataset.lang); });
+    });
+
+    // Aplica a língua carregada pelo app.js
+    applyExtraI18n(typeof currentLang !== 'undefined' ? currentLang : 'pt');
+
+    // Service Worker — registo seguro (sem erros se o ficheiro não existir)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', async function() {
+        try {
+          var res = await fetch('service-worker.js', { method: 'HEAD' });
+          if (res.ok) navigator.serviceWorker.register('service-worker.js').catch(function(){});
+        } catch(e) { /* sem SW — continua normalmente */ }
+      });
+    }
+  </script>
+</body>
+</html>
